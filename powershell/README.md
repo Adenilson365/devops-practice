@@ -6,13 +6,13 @@ Repositório de estudos e práticas de PowerShell com foco em automação, produ
 
 PowerShell é um shell, uma linguagem de programação e uma plataforma de automação baseada em .NET. Diferentemente do Bash, que normalmente trabalha com fluxos de texto, o pipeline do PowerShell transmite objetos com propriedades e métodos.
 
-| Característica | Windows PowerShell 5.1 | PowerShell 7+ |
-|---|---|---|
-| Executável | `powershell.exe` | `pwsh` |
-| Plataforma | Windows | Windows, Linux e macOS |
-| Runtime | .NET Framework | .NET moderno |
-| Uso | Compatibilidade com ambientes legados | Preferencial para novos scripts |
-| `ForEach-Object -Parallel` | Não | Sim |
+| Característica             | Windows PowerShell 5.1                | PowerShell 7+                   |
+| -------------------------- | ------------------------------------- | ------------------------------- |
+| Executável                 | `powershell.exe`                      | `pwsh`                          |
+| Plataforma                 | Windows                               | Windows, Linux e macOS          |
+| Runtime                    | .NET Framework                        | .NET moderno                    |
+| Uso                        | Compatibilidade com ambientes legados | Preferencial para novos scripts |
+| `ForEach-Object -Parallel` | Não                                   | Sim                             |
 
 ```powershell
 $PSVersionTable
@@ -26,17 +26,17 @@ Os três comandos fundamentais para desenvolver autonomia são `Get-Command`, `G
 
 Equivalente ao `man` do Linux. `help` é uma função que oferece paginação; `man` é um alias para `help` nas configurações padrão.
 
-| Comando | Descrição |
-|---|---|
-| `Get-Help Get-Process` | Documentação básica |
-| `help Get-Process -Full` | Documentação completa |
-| `help Get-Process -Detailed` | Documentação detalhada |
-| `help Get-Process -Examples` | Exemplos práticos |
+| Comando                            | Descrição                    |
+| ---------------------------------- | ---------------------------- |
+| `Get-Help Get-Process`             | Documentação básica          |
+| `help Get-Process -Full`           | Documentação completa        |
+| `help Get-Process -Detailed`       | Documentação detalhada       |
+| `help Get-Process -Examples`       | Exemplos práticos            |
 | `help Get-Process -Parameter Name` | Documentação de um parâmetro |
-| `help Get-Process -Parameter *` | Todos os parâmetros |
-| `Get-Help Get-Process -Online` | Documentação online |
-| `Get-Help about_*` | Tópicos da linguagem |
-| `Update-Help -UICulture en-US` | Atualizar documentação local |
+| `help Get-Process -Parameter *`    | Todos os parâmetros          |
+| `Get-Help Get-Process -Online`     | Documentação online          |
+| `Get-Help about_*`                 | Tópicos da linguagem         |
+| `Update-Help -UICulture en-US`     | Atualizar documentação local |
 
 A atualização de ajuda pode exigir acesso à internet e permissões de escrita nos diretórios dos módulos.
 
@@ -88,16 +88,16 @@ help about_Profiles
 
 ### Outros comandos de descoberta
 
-| Comando | Finalidade |
-|---|---|
-| `Get-Alias` | Listar aliases |
-| `Get-Verb` | Listar verbos padronizados |
-| `Get-Module` | Módulos carregados |
-| `Get-Module -ListAvailable` | Módulos disponíveis |
-| `Get-PSProvider` | Providers |
-| `Get-PSDrive` | Drives do PowerShell |
-| `Get-History` | Histórico da sessão |
-| `Get-Variable` | Variáveis da sessão |
+| Comando                     | Finalidade                 |
+| --------------------------- | -------------------------- |
+| `Get-Alias`                 | Listar aliases             |
+| `Get-Verb`                  | Listar verbos padronizados |
+| `Get-Module`                | Módulos carregados         |
+| `Get-Module -ListAvailable` | Módulos disponíveis        |
+| `Get-PSProvider`            | Providers                  |
+| `Get-PSDrive`               | Drives do PowerShell       |
+| `Get-History`               | Histórico da sessão        |
+| `Get-Variable`              | Variáveis da sessão        |
 
 ## 3. Cmdlets e pipeline de objetos
 
@@ -129,31 +129,50 @@ Use `Format-Table` e `Format-List` apenas para apresentação, normalmente no fi
 
 Equivalências de finalidade, não necessariamente de comportamento.
 
-| Operação | Bash / Linux | PowerShell |
-|---|---|---|
-| Documentação | `man`, `help` | `Get-Help` |
-| Descobrir comandos | `which`, `type` | `Get-Command` |
-| Inspecionar objetos | — | `Get-Member` |
-| Listar arquivos | `ls` | `Get-ChildItem` |
-| Diretório atual | `pwd` | `Get-Location` |
-| Mudar diretório | `cd` | `Set-Location` |
-| Ler arquivo | `cat` | `Get-Content` |
-| Buscar texto | `grep` | `Select-String` |
-| Filtrar dados | `grep`, `awk` | `Where-Object` |
-| Ordenar | `sort` | `Sort-Object` |
-| Selecionar campos | `awk`, `cut` | `Select-Object` |
-| JSON | `jq` | `ConvertFrom-Json`, `ConvertTo-Json` |
-| HTTP | `curl` | `Invoke-RestMethod`, `Invoke-WebRequest` |
-| Processos | `ps` | `Get-Process` |
-| Medir execução | `time` | `Measure-Command` |
-| Variável de ambiente | `$PATH` | `$env:PATH` |
-| Exit code nativo | `$?` | `$LASTEXITCODE` |
+| Operação             | Bash / Linux    | PowerShell                               |
+| -------------------- | --------------- | ---------------------------------------- |
+| Documentação         | `man`, `help`   | `Get-Help`                               |
+| Descobrir comandos   | `which`, `type` | `Get-Command`                            |
+| Inspecionar objetos  | —               | `Get-Member`                             |
+| Listar arquivos      | `ls`            | `Get-ChildItem`                          |
+| Diretório atual      | `pwd`           | `Get-Location`                           |
+| Mudar diretório      | `cd`            | `Set-Location`                           |
+| Ler arquivo          | `cat`           | `Get-Content`                            |
+| Buscar texto         | `grep`          | `Select-String`                          |
+| Filtrar dados        | `grep`, `awk`   | `Where-Object`                           |
+| Ordenar              | `sort`          | `Sort-Object`                            |
+| Selecionar campos    | `awk`, `cut`    | `Select-Object`                          |
+| JSON                 | `jq`            | `ConvertFrom-Json`, `ConvertTo-Json`     |
+| HTTP                 | `curl`          | `Invoke-RestMethod`, `Invoke-WebRequest` |
+| Processos            | `ps`            | `Get-Process`                            |
+| Medir execução       | `time`          | `Measure-Command`                        |
+| Variável de ambiente | `$PATH`         | `$env:PATH`                              |
+| Exit code nativo     | `$?`            | `$LASTEXITCODE`                          |
 
 Aliases como `gcm`, `gm` e `ls` são úteis na CLI. Prefira nomes completos em scripts de produção.
 
 ## 5. Fundamentos da linguagem
 
-### Variáveis e tipos
+## Variáveis e tipos
+
+[Documentação](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_variables?view=powershell-7.6)
+
+### Tipos de Variáveis
+
+1. **Automatic Variables**
+   a. Criadas pelo Powershell e não podem ser alteradas pelo usuário, exemplo: `$PSHOME`
+   b. veja: **help about_Automatic_Variables**
+   c. [Topic Automatic Variables](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-7.6)
+2. **Preference Variables**
+   a. Armazena preferências para powershell e podem ser alteradas, exemplo: `$MaximumHistoryCount`
+3. **User Created Variables**
+   a. Variáveis criada pelo usuário.
+   b. Existem enquanto durante a sessão do powershell.
+
+### Declaração
+
+1. Toda variável começão com `cifrão` **$**
+2. Posso declarar o tipo passando `[int]` entre colchetes antes do nome da variável `[int]$idade = 5`
 
 ```powershell
 $name = 'Integrator'
@@ -162,12 +181,32 @@ $name = 'Integrator'
 $name.GetType().Name
 ```
 
+3. Casso passe um tipo e tente atribuir valor de outro tipo posso tomar erro
+
+```log
+Cannot convert value "Adenilson Konzelmann" to type "System.Int32". Error: "Input string was not in a correct format."
+At C:\Users\Administrator\Documents\scripts\variable.ps1:2 char:1
++ [int]$nome = "Adenilson Konzelmann"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+
+
+```
+
+4. Acessar propriedades de variáveis
+   1. `$variavel.<propriedade>`, exemplo: `$nome.Length`, `$nome.ToUpper()`
+
+5. Limpar o valor da variável: `Clear-Variavel -Name <NomeVariavel>` deletar a variável: `Remove-Variable -Name <nome>` ou `Remove-Item -Path Variable: \<nome>`
+
 ### Arrays, hashtables e objetos
 
 ```powershell
+#Array
 $servers = @('server01', 'server02')
+#hashtable
 $config = @{ Environment = 'production'; Timeout = 60 }
-
+#Object
 $deployment = [PSCustomObject]@{
     Application = 'Integrator'
     Version     = '1.2.0'
@@ -207,11 +246,11 @@ catch {
 }
 ```
 
-| Variável | Finalidade |
-|---|---|
-| `$?` | Sucesso da última operação |
+| Variável        | Finalidade                                                        |
+| --------------- | ----------------------------------------------------------------- |
+| `$?`            | Sucesso da última operação                                        |
 | `$LASTEXITCODE` | Código de saída do último programa nativo ou script que o definiu |
-| `$Error` | Histórico de erros da sessão |
+| `$Error`        | Histórico de erros da sessão                                      |
 
 Para executáveis externos, valide explicitamente o exit code quando necessário:
 
