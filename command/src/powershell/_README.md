@@ -33,6 +33,9 @@
 - [Processos](processos.md)
 - [Acesso SSH](ssh.md)
 - [Permissões com icacls](icacls.md)
+- [Busca de texto com Select-String](select-string.md)
+- [Expressões regulares no PowerShell](regex.md)
+- [Estruturas de controle no PowerShell](estruturas-de-controle.md)
 - [Linux/Bash → PowerShell](../sh-to-ps1.md)
 
 [Aliases do PowerShell no Microsoft Learn](https://learn.microsoft.com/en-us/powershell/scripting/learn/shell/using-aliases)
